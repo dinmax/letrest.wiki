@@ -22,3 +22,5 @@ where message is the name of the function declared through the exports strategy,
 ```json
 "post": "control@SomeFile.js"
 ```  
+
+See [Entities Pre and Post Actions](https://github.com/dinmax/letrest/wiki/Entities-Service-Pre-and-Post-Actions)
