@@ -22,38 +22,3 @@ where message is the name of the function declared through the exports strategy,
 ```json
 "post": "control@SomeFile.js"
 ```  
-
-The main idea of this actions is to add extra functionalities to the service, before or after it hits the actual service. IE: enriche the requestor the response, make validations, etc. 
-
-The function for **pre** and **post**, have the same signature and always must return the service parameter or throw an error  to  stop the execution of the service.
-
-```javascript
-	exports.message=function(service) {
-	    //Do your magic	
-		try{
-			//return te service
-			return service
-		}catch(e){
-	    	//Or throw an error
-			throw new Error('Something went wrong buddy');
-		}
-	}
-```
-
-If the functions returns a promisem the result of that promise must be the service parameter or a promise reject.
-
-```javascript
-	exports.message=function(service) {
-	    //Do your promise of magic	
-	    var promise = Q.defer();
-	    
-		SERVICE.then(function(res){	
-			//return te service
-        	promise.resolve(service);
-	    }).catch(function(err){
-	    	//reject the promise
-	       promise.reject('Failed promises are made to be broken');
-	    });
-    return promise.promise;
-	}
-```
