@@ -1,9 +1,9 @@
-# Entities Examples and descriptions
+# Entities Examples and Descriptions
 
 
-These are some example of how to configure the attributes on the entity for diferrent results. Important to remember attributes:
+These are some examples of how to configure the attributes on the entity  to get diferrent results. It is important to remember the following attributes:
 
-* Mapping, changes how or wich insformation is shown
+* Mapping, changes how or which information is shown
 * FK, changes how to access to the information of other tables
 
 ## Simple
@@ -34,7 +34,7 @@ These are some example of how to configure the attributes on the entity for dife
 	"schema": null
 }
 ```
-The objects handle by this entity will have the following format
+The objects handled by this entity will have the following format
 
 ```json
 {
@@ -43,7 +43,7 @@ The objects handle by this entity will have the following format
 }
 ```
 
-To add an attribute to **taxtype** to this entity, simple add the field to the mapping on the 
+To add a **taxtype** attribute to  to this entity, simply add the field to the mapping on the 
 entity
 
 ```json
@@ -82,9 +82,9 @@ entity
 
 ## Basic Join
 <!--INNER JOIN-->
-Here is an example of entity **tax.json**, it also brings information of from another table **taxtype**.
+Here is an example of **tax.json** entity. It also brings information from another table **taxtype**.
 
-**IMPORTANT** If no type of join is described the default is a INNER JOIN and only the data related to taxtype will be searched.
+**IMPORTANT** If no type of join is described the default one is a INNER JOIN and only the data related to taxtype will be search for.
 
 ```json	
 	{
@@ -148,9 +148,9 @@ Object
 
 ## Left Join
 <!--LEFT JOIN-->
-When bringin information from other tables the main table dosen't always is related to that informatiion, therefore is  necessary to specify the type of relation on the FK. This is done with the attribute **jointype**.
+When bringing information from other tables the main table isn't always related to that information therefore, is  necessary to specify the type of relation on the FK. This is done with the attribute **jointype**.
 
-When bringing information of from another table **taxinterest**, **tax** dosen't always have interest.
+When doing a JOIN and bringing information from the table **taxinterest**, the table **tax** dosen't always have an interest.
 
 ```json	
 	{
@@ -258,7 +258,7 @@ Objects
 
 ## Other Table
 <!--JOIN FROM OTHER TABLE-->
-Here the **taxinterest** is not related to the tax table but to the taxtype, so it's necessary to specify from wich table the data will be joined using the **source** attributeon the FK.
+Here the **taxinterest** is not related to the tax table but to the taxtype, so it's necessary to specify from which table the data will be joined using the **source** attribute on the FK.
 
 ```json	
 "fk":{
