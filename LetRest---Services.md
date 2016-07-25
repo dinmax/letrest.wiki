@@ -1,5 +1,3 @@
-[toc]
-
 # LetRest - "Added" Services
 
 Beside the regular services wich each entity contains, LetRest permites the  posibility to include extra services for extra functionatilies, similiar to Java Servlets
