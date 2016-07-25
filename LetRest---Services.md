@@ -1,12 +1,6 @@
 # LetRest - "Added" Services
 
-Beside the regular services wich each entity contains, LetRest permites the  posibility to include extra services for extra functionatilies, similiar to Java Servlets
-
-ADD INFO sobre versiones y demas----
-The services are a available from version 0.1.
-
-----
-
+Besides the regular services which each entity contains, LetRest permites the  possibility to include extra services for extra functionalities, similiar to Java Servlets
 
 ## Basic configuration
 
@@ -37,7 +31,7 @@ JSON service example
 
 ```
 
-Where name is the **name** of a group of services and **config** contains each of the service available and the information/configuration.
+Where **name** is the **name** of a group of services and **config** contains each of the service available and the information/configuration.
 
 
 ## Service configuration
@@ -55,15 +49,15 @@ Where name is the **name** of a group of services and **config** contains each o
 The information to configure a service is:
 
 * **name** service name
-* **path** to call or ejxecute the service, remember that the service mantain the prefix **/api/path** on the path
-* **weight** wheight necessary to execute the service
+* **path** to call or execute the service, remember that the service maintain the prefix **/api/path** on the path
+* **weight** weight necessary to execute the service
 * **method** type of rest service to request, to execute the service. The four basic methods are: GET, PUT, POST, DELETE and letrest also includes the method STATIC.
 
 
 For the four basic methods the configuration also must include:
 
 * **file** localization and name of the file that contains the javascript method that will be executed on the service call
-* **entry** name of the javascript method to execute, the mothod must be exported inside the file to be available to be called
+* **entry** name of the javascript method to execute, the method must be exported inside the file to be available to be called
 
 
 The static service allows access to a directory on the server and also to the files contained on that directory. When accesing the directory without specifying any file the service will show a simple list of the available files on the directory, for the moment the file are only available only for read.
@@ -80,10 +74,10 @@ Each service declared has three attributes:
 
 * **req** the service request that arrives to the server
 * **res** the response, of the server, to the service
-* **next** a function to delegate or continue the operation on the server, in most cases it will not be used and can be ommited, but include it on the signature can avoid errors
+* **next** a function to delegate or continue the operation on the server, in most cases it will not be used and can be omitted, but include it on the signature can avoid errors
 
 
-The idea of this methods is to have access to the server information to operate, if neccessary the service will send paramters that will be on the request, the method will work with the information on the request and use the response to respond to the service.
+The idea of this methods is to have access to the server information to operate, if necessary the service will send parameters that will be on the request, the method will work with the information on the request and use the response to respond to the service.
 
 
 There is basically two type of parameters:
@@ -107,7 +101,7 @@ Or a more complex result, like an object containing the result.
 ```javascript
 var result = {
 	message: "this is a message",
-	pitr: 3.14
+	pi: 3.14
 }
 		
 res.send(result);
@@ -119,10 +113,10 @@ Is important to call return after the ***res.send*** to be sure that nothing els
 If the method is performing asynchronous task, the ***res.send*** must be called on the last callback or after the last promise.
 
 
-**IMPORTANT:** It's stronglly recommended (to undestand the detail and logic behind the services) to:
+**IMPORTANT:** It's strongly recommended (to understand the detail and logic behind the services) to:
 
 * see the documentation on express 4.X:  [https://expressjs.com/en/4x/api.html#router.route](https://expressjs.com/en/4x/api.html#router.route)
-* Have a good undertanding of the REST and RESTful services.
+* Have a good understanding of the REST and RESTful services.
 
 
 In the section below are examples of services configuration and javascript methods implementation.
@@ -131,7 +125,7 @@ In the section below are examples of services configuration and javascript metho
 
 ## Examples
 
-For the examples all the configuration for the services will be on a same json file **examples.json**, on the directory explained on the first section.
+For the examples all the configuration for the services will be on a same JSON file **examples.json**, on the directory explained on the first section.
 
 The complete JSON be:
 
@@ -210,7 +204,7 @@ If the parameter is not define the method returns an error and if the parameter 
 
 ### Example 2 - Database  usage
 
-Service **validation**, method ***infoSearch*** searchs for the total amount of invoices.
+Service **validation**, method ***infoSearch*** searches for the total amount of invoices.
 
 Javascript
 
@@ -245,7 +239,7 @@ exports.infoSearch = function (req, res, next) {
 };
 ```
 
-The information searched is for the current day, but the service also accepts a date paramater. The difference in this service is that the parameter is on the **body** of the request (that's why the REST method selected for this service is POST).
+The information searched is for the current day, but the service also accepts a date parameter. The difference in this service is that the parameter is on the **body** of the request (that's why the REST method selected for this service is POST).
 Note that as in the previous examples and in the explanation, the method returns the result or error making a **res.send**.
 
 ### Example 3 - Static service
@@ -262,9 +256,9 @@ public
 ```	
 
 To access to the directory a GET service must be performed to the configured path in this example: `http://SERVER:PORT/api/expose`.  
-This will show the content of the directorr first level, to access any of the files add the name of the file on the end of the URL: `http://SERVER:PORT/api/expose/test1.txt`.
+This will show the content of the directory first level, to access any of the files add the name of the file on the end of the URL: `http://SERVER:PORT/api/expose/test1.txt`.
 
-Is important to note that access a file will show its content, it will not lett dowload the files.
+Is important to note that access a file will show its content, it will not be available for download.
 
 
 
