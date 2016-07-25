@@ -150,7 +150,7 @@ Object
 <!--LEFT JOIN-->
 When bringing information from other tables the main table isn't always related to that information therefore, is  necessary to specify the type of relation on the FK. This is done with the attribute **jointype**.
 
-When doing a JOIN and bringing information from the table **taxinterest**, the table **tax** dosen't always have an interest.
+When doing a JOIN and bringing information from the table **taxinterest**, the table **tax** doesn't always have an interest.
 
 ```json	
 	{
